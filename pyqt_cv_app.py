@@ -36,7 +36,8 @@ class VideoThread(QThread):
         self.game_hwnd = None
         for (hwnd, win_text) in windows_list:
             if window_search_string in win_text:
-                self.game_hwnd = hwnd
+                if not 'Anaconda Prompt' in win_text:
+                    self.game_hwnd = hwnd 
         
         if self.game_hwnd == None:
             window_list_strs = [t[1] for t in windows_list if len(t[1]) > 0]
@@ -112,7 +113,8 @@ class VideoThread(QThread):
 class App(QWidget):
     def __init__(self, window_search_string):
         super().__init__()
-        self.setWindowTitle("Video Capture Delay")
+        #TODO: figure out whether window already exists to add number to tile to give unique name
+        self.setWindowTitle("Video Capture Delay " + str(np.random.randint(10)))
         self.display_width = 400
         self.display_height = 300
         # create the label that holds the image
